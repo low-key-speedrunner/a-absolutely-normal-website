@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>System Error</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #111;
+      color: #ccc;
+      font-family: monospace;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    h1 {
+      color: #f33;
+      font-size: 2em;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+
+    #scareVideo {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: 9999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚠️ System Crash Detected</h1>
+  <p>Sorry, your page encountered an unexpected error.<br>Please refresh to fix the issue.</p>
+
+  <video id="scareVideo" autoplay muted playsinline></video>
+
+  <script>
+    // Detect refresh
+    if (performance.navigation.type === 1) {
+      // Go fullscreen
+      const docEl = document.documentElement;
+      if (docEl.requestFullscreen) {
+        docEl.requestFullscreen();
+      }
+
+      // Load and play jump scare video
+      const scareVid = document.getElementById('scareVideo');
+      scareVid.src = "YOUR_JUMP_SCARE_VIDEO_URL.mp4"; // Replace with your video URL
+      scareVid.style.display = "block";
+      scareVid.muted = false;
+      scareVid.play();
+    }
+  </script>
+</body>
+</html>
